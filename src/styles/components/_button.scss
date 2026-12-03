@@ -1,0 +1,6 @@
+@layer components {
+  .button { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-size: 11px; font-weight: 700; transition: background .2s ease, color .2s ease, transform .15s ease; cursor: pointer; }
+  .button--dark { border: 1px solid #222; background: #222; color: #fff; }
+  .button--dark:hover { background: #555; }
+  .button:active { transform: scale(.98); }
+}

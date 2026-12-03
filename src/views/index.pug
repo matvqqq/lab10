@@ -1,0 +1,110 @@
+mixin wave-icon()
+  svg.hero__wave-icon(viewBox='0 0 40 40' role='img' aria-label='Sound wave')
+    path(d='M20 2v36M15 8v24M10 13v14M5 17v6M25 8v24M30 13v14M35 17v6' fill='none' stroke='currentColor' stroke-width='1.5')
+
+mixin phone-icon()
+  svg.header__phone-icon(viewBox='0 0 24 24' aria-hidden='true' focusable='false')
+    path(d='M6.6 2.8 9.1 2.3l2 4.8-2.2 1.5a15.2 15.2 0 0 0 6.5 6.5l1.5-2.2 4.8 2-.5 2.5a3 3 0 0 1-3.3 2.4C10 18.9 5.1 14 4.2 6.1a3 3 0 0 1 2.4-3.3Z')
+
+header.header
+  .header__inner
+    a.header__logo(href='#top' aria-label='Bose home') BOSE
+    .header__actions
+      a.header__phone(href='tel:+12345555555' aria-label='Call Bose')
+        +phone-icon()
+        span.header__phone-number +1 234 555-55-55
+      label.header__menu(for='menu-toggle' aria-label='Open navigation menu')
+        span.header__menu-line
+        span.header__menu-line
+    input.menu-toggle(type='checkbox' id='menu-toggle' aria-label='Toggle navigation menu')
+    nav.mobile-menu(aria-label='Main navigation')
+      .mobile-menu__top
+        span.mobile-menu__brand BOSE
+        label.mobile-menu__close(for='menu-toggle' aria-label='Close navigation menu') ×
+      a.mobile-menu__link(href='#products') Recommended
+      a.mobile-menu__link(href='#categories') Browse by category
+      a.mobile-menu__link(href='#why-bose') Why buy direct
+      a.mobile-menu__link(href='#contact') Contact us
+      .mobile-menu__contact
+        span Call to order
+        a(href='tel:+12345555555') +1 234 555-55-55
+
+main#top
+  section.hero(aria-label='Bose sound experience')
+    img.hero__image(src='/src/assets/hero.jpg' alt='Woman wearing white Bose headphones' width='764' height='636' fetchpriority='high')
+    .hero__content
+      +wave-icon()
+      h1.hero__title
+        | The world shades.
+        br
+        | Your music shines.
+  section.recommended.section-shell#products
+    h2.section-title Recommended
+    .recommended__grid
+      article.product-card
+        img.product-card__image(src='/src/assets/product-portable.jpg' alt='Bose portable Smart speaker' width='200' height='300' loading='lazy')
+        h3.product-card__name Bose portable Smart speaker
+        p.product-card__type Smart home
+        p.product-card__price $ 399.00
+      article.product-card
+        img.product-card__image(src='/src/assets/product-flex.jpg' alt='SoundLink Flex Bluetooth speaker' width='306' height='170' loading='lazy')
+        h3.product-card__name SoundLink Flex Bluetooth speaker
+        p.product-card__type Portable bluetooth
+        p.product-card__price $ 149.00
+      article.product-card
+        img.product-card__image(src='/src/assets/product-color.jpg' alt='SoundLink Color Bluetooth speaker II' width='220' height='240' loading='lazy')
+        h3.product-card__name SoundLink Color Bluetooth speaker II
+        p.product-card__type Portable bluetooth
+        p.product-card__price $ 129.00
+  section.category-gallery.section-shell#categories
+    h2.section-title Browse Bose<br>products by category
+    .category-gallery__grid
+      article.category-item.category-item--wide
+        img.category-item__image(src='/src/assets/category-earbuds.jpg' alt='Woman wearing wireless earbuds' loading='lazy' width='596' height='288')
+        h3.category-item__title Headphones & earbuds
+      article.category-item.category-item--narrow
+        img.category-item__image(src='/src/assets/category-headphones.jpg' alt='Woman wearing over-ear headphones' loading='lazy' width='290' height='288')
+      article.category-item.category-item--wide
+        img.category-item__image(src='/src/assets/category-speaker-life.jpg' alt='Portable Bose speaker outdoors' loading='lazy' width='596' height='290')
+        h3.category-item__title Speakers
+      article.category-item.category-item--narrow
+        img.category-item__image(src='/src/assets/category-speaker-blue.jpg' alt='Blue portable Bose speaker' loading='lazy' width='290' height='290')
+      article.category-item.category-item--narrow
+        img.category-item__image(src='/src/assets/category-sunglasses-man.jpg' alt='Man wearing Bose audio sunglasses' loading='lazy' width='288' height='288')
+        h3.category-item__title Audio sunglasses
+      article.category-item.category-item--wide
+        img.category-item__image(src='/src/assets/category-sunglasses-woman.jpg' alt='Woman wearing audio sunglasses' loading='lazy' width='596' height='288')
+    a.button.button--dark.category-gallery__button(href='#products') View all
+  section.why-bose#why-bose
+    .why-bose__inner.section-shell
+      h2.why-bose__title Why buy direct<br>from Bose
+      .why-bose__content
+        ul.why-bose__benefits
+          li Free 2-day shipping and returns
+          li 90-day risk-free trial
+          li World class customer service
+          li My Bose account management
+        p.why-bose__copy A great product is more than what’s in the box. It’s a promise of premium performance, world-class support, and everything you expect from a trusted brand. It’s just one of many reasons why you’ll shop with confidence on Bose.com.
+  section.contact#contact
+    .contact__inner.section-shell
+      h2.contact__title Contact us
+      form.contact-form(action='#' method='get')
+        label.visually-hidden(for='name') Name
+        input.contact-form__input(type='text' id='name' name='name' placeholder='Name' autocomplete='name' required)
+        label.visually-hidden(for='email') Email
+        input.contact-form__input(type='email' id='email' name='email' placeholder='Email' autocomplete='email' required)
+        label.visually-hidden(for='message') Message
+        textarea.contact-form__input.contact-form__input--textarea(id='message' name='message' placeholder='Message' rows='4' required)
+        button.button.button--outline(type='submit') Send
+      address.contact-details
+        .contact-details__item
+          h3.contact-details__label Phone
+          a(href='tel:+12345555555') +1 234 555-55-55
+        .contact-details__item
+          h3.contact-details__label Email
+          a(href='mailto:hello@miami.com') hello@miami.com
+        .contact-details__item
+          h3.contact-details__label Address
+          p 400 first ave.<br>suite 700<br>Minneapolis, MN 55401
+  section.footer-banner(aria-label='Bose listening experience')
+    img.footer-banner__image(src='/src/assets/footer-banner.jpg' alt='Woman enjoying music with Bose earbuds' width='1114' height='404' loading='lazy')

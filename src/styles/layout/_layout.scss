@@ -1,0 +1,15 @@
+@use '../abstracts/tokens' as *;
+
+@layer layout {
+  .section-shell, .header__inner { width: min(100% - 40px, 1020px); margin-inline: auto; }
+  .recommended__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .category-gallery__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  @include mq(tablet) {
+    .section-shell, .header__inner { width: min(100% - 144px, 1020px); }
+    .recommended__grid, .category-gallery__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
+  }
+  @include mq(desktop) {
+    .section-shell, .header__inner { width: min(100% - 240px, 1020px); }
+    .recommended__grid, .category-gallery__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  }
+}

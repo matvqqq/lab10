@@ -1,0 +1,22 @@
+@use '../abstracts/tokens' as *;
+
+@layer components {
+  .hero { position: relative; min-height: 568px; overflow: hidden; background: linear-gradient(110deg, #eef3fa 0%, #e8eef7 55%, #dce5f1 100%); }
+  .hero__image { position: absolute; inset: 0 0 0 auto; width: 100%; height: 100%; object-fit: cover; object-position: 66% center; }
+  .hero__content { position: absolute; z-index: 1; right: 20px; bottom: 28px; left: 20px; color: #171717; }
+  .hero__wave-icon { width: 30px; height: 34px; margin-bottom: 16px; }
+  .hero__title { max-width: 320px; font-family: $font-display; font-size: 22px; font-weight: 800; font-style: italic; line-height: 1.02; letter-spacing: -.055em; }
+  @include mq(tablet) {
+    .hero { min-height: 690px; }
+    .hero__image { width: 78%; object-position: 66% center; }
+    .hero__content { right: auto; bottom: 54px; left: 72px; }
+    .hero__title { font-size: 30px; }
+    .hero__wave-icon { width: 40px; height: 40px; }
+  }
+  @include mq(desktop) {
+    .hero { min-height: 720px; }
+    .hero__image { width: 72%; object-position: center center; }
+    .hero__content { bottom: 62px; left: max(120px, calc((100vw - 1020px) / 2)); }
+    .hero__title { max-width: 470px; font-size: 40px; }
+  }
+}

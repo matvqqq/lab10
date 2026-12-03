@@ -1,0 +1,15 @@
+@use '../abstracts/tokens' as *;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --color-ink: #{$color-ink};
+    --color-muted: #{$color-muted};
+    --color-paper: #{$color-paper};
+    --color-white: #{$color-white};
+    --color-line: #{$color-line};
+  }
+  body { background: $color-white; color: $color-ink; font-family: $font-body; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  ::selection { background: $color-ink; color: $color-white; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+}

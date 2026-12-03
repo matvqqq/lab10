@@ -1,0 +1,15 @@
+$color-ink: #111;
+$color-muted: #626262;
+$color-paper: #f5f5f3;
+$color-white: #fff;
+$color-line: #d9d9d6;
+$font-body: 'DM Sans', Arial, sans-serif;
+$font-display: 'Inter', Arial, sans-serif;
+$grid-max: 1260px;
+$breakpoints: (tablet: 744px, desktop: 1260px);
+
+@mixin mq($breakpoint) {
+  @media (min-width: map-get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
